@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="探索斑衣蜡蝉的全球观察记录与东亚环境适生性。">
+  <title>斑衣蜡蝉观察站 | LYCO LAB</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/leaflet/leaflet.js"></script>
+  <script defer src="./data/basemap.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="斑衣蜡蝉观察站首页">
+      <span class="brand-mark">✳</span><span><strong>LYCO LAB</strong><small>斑衣蜡蝉观察站</small></span>
+    </a>
+    <nav class="navigation" aria-label="主导航">
+      <a href="#home" data-page="home">首页</a>
+      <a href="#species" data-page="species">认识它</a>
+      <a href="#map" data-page="map">探索地图</a>
+      <a href="#identify" data-page="identify">图片识别</a>
+      <a href="#research" data-page="research">关于研究</a>
+    </nav>
+    <span class="top-note"><span class="status-dot"></span> A FIELD GUIDE</span>
+  </header>
+
+  <main>
+    <section class="page home-page" id="home" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A SMALL INSECT, A BIGGER WORLD</p>
+        <h1 id="home-title">一只昆虫，<br><em>一场探索。</em></h1>
+        <p class="hero-description">从一条真实的观察记录出发，走进斑衣蜡蝉的世界。看看它出现在哪里，又有哪些环境值得我们进一步探索。</p>
+        <div class="actions">
+          <a class="button button-dark" href="#map">开始探索地图 <span>↗</span></a>
+          <a class="button button-plain" href="#species">先认识它 <span>→</span></a>
+        </div>
+        <div class="hero-notes"><span>01 / 观察</span><span>02 / 环境</span><span>03 / 研究</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image" role="img" aria-label="斑衣蜡蝉成虫照片"></div>
+        <div class="image-label"><span>SPECIMEN NO. 001</span><strong>Lycorma<br><i>delicatula</i></strong><span>斑衣蜡蝉 · 成虫</span></div>
+        <div class="round-stamp">OBSERVE<br>THE<br>UNSEEN <span>✳</span></div>
+        <p class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Spotted_Lanternfly_(Lycorma_delicatula)_adult_in_Pittsburgh,_2022-07-23,_01.jpg" target="_blank" rel="noopener">照片：Cbaile19 / CC0 ↗</a></p>
+      </div>
+      <div class="side-index">NATURE IS FULL OF QUESTIONS <span>—</span> 01 / 05</div>
+    </section>
+
+    <section class="page inner-page" id="species" aria-labelledby="species-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">01 / THE SPECIES</p><h2 id="species-title">每一种模样，<span class="serif">都值得细看。</span></h2></div><p>从外形到生活史，<br>先了解这个故事的主角。</p></div>
+      <div class="species-layout">
+        <div class="gallery">
+          <div class="gallery-main">
+            <img id="gallery-image" src="./assets/lanternfly.jpg" alt="斑衣蜡蝉成虫，灰褐色前翅上布有黑色斑点">
+            <div class="gallery-shade"></div>
+            <span class="gallery-kicker">CLOSER TO NATURE <span id="gallery-number">01 / 04</span></span>
+            <div class="gallery-caption"><span id="gallery-label">成虫</span><strong id="gallery-title">斑点，是它的名片。</strong><small id="gallery-description">灰褐色前翅与黑色斑点</small></div>
+            <div class="gallery-arrows"><button type="button" id="gallery-prev" aria-label="上一张图片">←</button><button type="button" id="gallery-next" aria-label="下一张图片">→</button></div>
+          </div>
+          <div class="gallery-thumbs" role="group" aria-label="选择斑衣蜡蝉图片">
+            <button type="button" class="gallery-thumb selected" data-image="0" aria-label="查看成虫照片" aria-pressed="true"><img src="./assets/lanternfly.jpg" alt=""><span>成虫</span></button>
+            <button type="button" class="gallery-thumb" data-image="1" aria-label="查看早期若虫照片" aria-pressed="false"><img src="./assets/nymph.jpg" alt=""><span>早期若虫</span></button>
+            <button type="button" class="gallery-thumb" data-image="2" aria-label="查看四龄若虫照片" aria-pressed="false"><img src="./assets/nymph-late.jpg" alt=""><span>四龄若虫</span></button>
+            <button type="button" class="gallery-thumb" data-image="3" aria-label="查看翅膀细节照片" aria-pressed="false"><img src="./assets/wing-detail.jpg" alt=""><span>翅膀细节</span></button>
+          </div>
+          <p class="gallery-credit" id="gallery-credit" aria-live="polite"></p>
+        </div>
+        <div class="species-info">
+          <p class="species-intro">一个物种，<br><span>许多面貌。</span></p>
+          <div class="tabs" role="tablist" aria-label="物种介绍">
+            <button type="button" class="selected" data-topic="looks" role="tab" aria-selected="true">外形特征</button>
+            <button type="button" data-topic="life" role="tab" aria-selected="false">生活习性</button>
+            <button type="button" data-topic="hosts" role="tab" aria-selected="false">寄主植物</button>
+            <button type="button" data-topic="invasion" role="tab" aria-selected="false">入侵与影响</button>
+          </div>
+          <div id="topic-content" class="topic-content"></div>
+          <a class="text-link" href="#map">去地图上看看它的踪迹 <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page map-page" id="map" aria-labelledby="map-title" hidden>
+      <div class="map-top"><div><p class="eyebrow">02 / EXPLORE THE DATA</p><h2 id="map-title">地图探索 <span>观察 · 环境 · 预测</span></h2></div><p>拖动地图，放大后探索更多细节</p></div>
+      <div class="map-layout">
+        <aside class="map-controls" aria-label="地图图层和筛选">
+          <div class="panel-heading"><span>MAP LAYERS</span><strong>选择你想看的内容</strong></div>
+          <label class="check-row"><input id="show-occurrences" type="checkbox" checked><span><b>全球观察记录</b><small>GBIF 有效坐标记录</small></span></label>
+          <label class="check-row"><input id="show-prediction" type="checkbox"><span><b>东亚适生性预测</b><small>随机森林 · 相对评分</small></span></label>
+          <label class="check-row"><input id="show-admin" type="checkbox" checked><span><b>一级行政区</b><small id="admin-status">放大地图后显示省、州等边界</small></span></label>
+          <label class="check-row"><input id="show-counties" type="checkbox" checked><span><b>中国县区及地方分区</b><small id="county-status">放大至 7 级后显示</small></span></label>
+          <div class="control-divider"></div>
+          <label class="field-label" for="map-base">地图底图</label>
+          <select id="map-base">
+            <option value="terrain">真实地形 · 晕渲（联网）</option>
+            <option value="imagery">卫星与航空影像（联网）</option>
+            <option value="offline">离线简图</option>
+          </select>
+          <p id="basemap-status" class="basemap-status" role="status" aria-live="polite">正在加载联网地形底图…</p>
+          <p class="basemap-note">地形底图呈现地势晕渲和水系；影像可观察地表覆盖，但并非植被分类或实时画面。放大后的清晰度因地区而异；简化边界和观察坐标不适合精确定位。底图自带的英文标注不能单独更改。</p>
+          <label class="field-label" for="map-theme">地图外观</label>
+          <select id="map-theme">
+            <option value="dark">深色探索</option>
+            <option value="light">浅色简图</option>
+          </select>
+          <label class="field-label" for="environment-layer">环境图层 <small>一次选择一项</small></label>
+          <select id="environment-layer">
+            <option value="">不显示环境图层</option>
+            <option value="cold">最冷月平均日最低温</option>
+            <option value="warm">最暖月平均日最高温</option>
+            <option value="rain">年平均降水量</option>
+            <option value="elevation">海拔</option>
+          </select>
+          <div id="legend" class="legend" hidden></div>
+          <div class="control-divider"></div>
+          <label class="field-label" for="year-filter">观察年份</label>
+          <select id="year-filter"><option value="">所有年份（含未知）</option></select>
+          <label class="field-label" for="country-filter">国家 / 地区代码</label>
+          <select id="country-filter"><option value="">全部地区</option></select>
+          <div id="map-count" class="map-count" aria-live="polite">正在读取观察记录…</div>
+          <button type="button" class="reset-button" id="reset-map">回到全球视图 ↗</button>
+          <p class="map-note">环境为 2015—2024 年多年平均及海拔，不是观察当天的天气。预测仅覆盖东亚研究范围；空白不代表不适宜。一级行政区来自 Natural Earth；中国地方分区来自 geoBoundaries（约 2017 年）及 OpenStreetMap（港澳部分，2026 年）。部分中文地名经历史县界及台湾 2025 年乡镇界线交叉核对；未确认的中文名以原始英文显示，部分原始名称与位置冲突。边界经简化，仅供示意，不用于边界认定、规划或导航。</p>
+        </aside>
+        <div class="map-canvas-wrap">
+          <div id="map-canvas" data-map-theme="dark" aria-label="全球斑衣蜡蝉观察记录地图"></div>
+          <div id="map-error" class="map-error" role="status" hidden></div>
+          <div class="map-overlay-note"><span>●</span> 观察点为原始记录，未逐条实地核实</div>
+          <div class="map-atlas-badge" aria-live="polite"><span>LYCO LAB / FIELD ATLAS</span><strong id="map-coordinates">—</strong><small>地图中心 · WGS 84</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page identify-page" id="identify" aria-labelledby="identify-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">03 / A CLOSER LOOK</p><h2 id="identify-title">拍照<span class="serif">观察</span></h2></div><p>每一次观察，<br>都从认真看见开始。</p></div>
+      <div class="identify-layout">
+        <div class="upload-card">
+          <div class="upload-icon">⌗</div><p class="upload-kicker">YOUR FIELD PHOTO</p>
+          <h3>记录你看到的昆虫</h3><p>选择图片或使用手机相机，自动在本地分析。</p>
+          <div class="actions"><label class="button button-dark upload-button">上传图片 <input id="photo-upload" type="file" accept="image/*"></label><label class="button button-outline upload-button">打开相机 <input id="photo-camera" type="file" accept="image/*" capture="environment"></label></div>
+          <img id="photo-preview" class="photo-preview" alt="已选择的昆虫图片" hidden>
+          <button id="clear-photo" type="button" class="text-link clear-photo" hidden>清除图片 ×</button>
+          <p id="photo-status" class="upload-hint" aria-live="polite">图片仅在浏览器本地处理，不会上传。</p>
+        </div>
+        <div class="identify-info">
+          <span class="pill">实验性图像识别</span>
+          <h3>先观察，<br><i>再下结论。</i></h3>
+          <p>图片会在浏览器内进行六类识别：斑衣蜡蝉成虫、早期若虫、晚期若虫、卵块、其他昆虫及人。拍摄时请让单个主体位于画面中央。</p>
+          <div id="photo-result" class="photo-result" aria-live="polite" hidden>
+            <span class="result-label">模型中斑衣蜡蝉相关类别合计</span>
+            <strong id="photo-score" class="result-score"></strong>
+            <p id="photo-top"></p>
+            <div id="photo-classes" class="photo-classes"></div>
+          </div>
+          <p class="identify-caution"><strong>请勿仅凭此结果判断或处理昆虫。</strong>分数未经概率校准，不能视为真实概率或准确率。模型没有“未知”类别，初步检查时可能会出错；模糊、非昆虫、多个主体、相似物种和未见过的场景都可能误判。卵块与若虫尤其需要人工核实。</p>
+          <p>识别模型：<a href="https://huggingface.co/micposso/spotted-lanterfly-reco" target="_blank" rel="noopener">micposso / spotted-lanterfly-reco</a>（MIT）。物种确认请咨询专业人员；不要仅凭模型结果伤害或处理生物。</p>
+          <a class="text-link" href="#species">查看物种介绍 <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page inner-page research-page" id="research" aria-labelledby="research-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">04 / BEHIND THE MAP</p><h2 id="research-title">地图背后的<span class="serif">研究</span></h2></div><p>数据不会自己说话，<br>需要我们认真倾听。</p></div>
+      <div class="research-grid">
+        <article class="research-card"><span>01 / DATA</span><h3>从观察出发</h3><p>全球地图展示 GBIF 下载数据中的有效坐标记录。记录包含重复、观察偏差和可能的坐标或鉴定问题；没有记录不等于没有物种。</p></article>
+        <article class="research-card"><span>02 / MODEL</span><h3>认识潜在适生性</h3><p>使用东亚 2015—2024 年记录、气候和海拔建立随机森林。地图颜色表示相对模型评分，不是实际出现概率或危害程度。</p></article>
+        <article class="research-card"><span>03 / EVIDENCE</span><h3>看见不确定性</h3><p>东亚研究使用 429 个出现网格。样本空间分布不均，寄主、土地利用和传播因素未纳入；模型仍需独立野外验证。</p></article>
+        <article class="research-card"><span>04 / NEXT</span><h3>让地图引出问题</h3><p>高分地区值得进一步调查，但不能据此认定物种已出现。气候图层是多年平均，不是观察当天的天气。</p></article>
+      </div>
+      <div class="sources"><strong>数据与致谢</strong><p>观察数据：GBIF 下载记录，各记录许可和权利人可在地图中查看。气候：WorldClim / CRU TS 4.09；海拔：WorldClim。底图：Natural Earth（简化处理）。中国地方分区：geoBoundaries、© OpenStreetMap 贡献者，见 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">数据许可</a>；中文地名：<a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）及 OpenStreetMap。地名核对还参考了 <a href="https://www.geoboundaries.org/api/current/gbOpen/CHN/ADM2/" target="_blank" rel="noopener">geoBoundaries 大陆历史县界</a>及其<a href="https://github.com/justinelliotmeyers/-1_400-" target="_blank" rel="noopener">中文属性来源</a>；台湾参考内政部<a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">乡镇市区界线 2025 年数据</a>（<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府资料开放授权条款第 1 版</a>），使用 <a href="https://github.com/plotdb/pdmaptw" target="_blank" rel="noopener">plotdb/pdmaptw</a> 转换版核对。物种图片的作者、来源及许可见“认识它”页面的图片说明。</p><p><strong>公开部署前：</strong>WorldClim 对数据再分发有限制；需确认网页图层和衍生输出的使用许可。GBIF 原始记录包含非商业许可，应遵守逐条许可及署名要求。</p><a href="https://worldclim.org/about.html" target="_blank" rel="noopener">WorldClim 使用条款 ↗</a> · <a href="https://www.gbif.org/terms" target="_blank" rel="noopener">GBIF 使用条款 ↗</a></div>
+    </section>
+  </main>
+  <footer class="footer"><span>LYCO LAB / ECOLOGY FIELD NOTES</span><span>以观察开始，以问题继续。 ✳</span></footer>
+</body>
+</html>
